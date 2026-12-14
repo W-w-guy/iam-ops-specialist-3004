@@ -1,0 +1,18 @@
+# 变异测试运行记录（由 tools/mutate.py 直接写出，纯 LF）
+# 每条 CAUGHT = 故意改坏后验收正确地变红了，这是它应该有的样子；
+# 要看的是 MISSED（该红没红）与 INVALID（变异没生效）。
+#
+[CAUGHT] M01 允许项 event.manage 改名，不再被授予
+[CAUGHT] M02 禁止项 kb.sop.manage 挪进允许（应 403 变 200）
+[CAUGHT] M03 kb.article.write 不再授予（AC2 的 write 应变 403）
+[CAUGHT] M04 self 范围退化成 site（会返回同事的草稿）
+[CAUGHT] M05 角色 scope_level 从 site 改成 org（跨会所不再失效）
+[CAUGHT] M06 site 范围不再校验 site_id（跨会所也能看到记录）
+[CAUGHT] M07 越权 PATCH 不再 404，改成放行 200
+[CAUGHT] M08 403 的 detail 不再点名权限点（AC2 原因断言失效）
+[CAUGHT] M09 org 级作用域被改成 site（跨会所不再可见）
+[CAUGHT] M10 权限判定对未授予点也放行（禁止项会变 200）
+
+CAUGHT 10 / MISSED 0 / INVALID 0 / TOTAL 10
+MUTATION 抓到 10 / 漏检 0 / 失效 0 / 共 10
+交付树只读校验：通过（前后 sha256 相同 4a0aee5a296d3212）

@@ -1,0 +1,20 @@
+# 注入测试运行记录（由 tools/inject.py 直接写出，纯 LF）
+# 每条 CAUGHT = 产物被改坏后验收正确地变红了，这是它应该有的样子；
+# 要看的是 MISSED（该红没红）与 INVALID（注入没生效）。
+#
+[CAUGHT] I01 删掉 JUnit XML 报告（工单点名交付物）
+[CAUGHT] I02 把 JUnit XML 里的 failures 改成 5（报告与实跑不符）
+[CAUGHT] I03 删掉角色矩阵种子
+[CAUGHT] I04 矩阵里抹掉一个允许项（event.manage）
+[CAUGHT] I05 矩阵里把一个禁止项挪进允许（kb.sop.manage）
+[CAUGHT] I06 删掉参数化测试文件（工单点名交付物）
+[CAUGHT] I07 把测试文件截成 200 字节（空壳交付）
+[CAUGHT] I08 删掉 README（工单点名交付物）
+[CAUGHT] I09 把 README 截成 100 字节
+[CAUGHT] I10 字节级把 role_matrix.yml 改成 CRLF（文本层注入验不动这条）
+[CAUGHT] I11 把矩阵的 scope_level 改成 org
+
+INJECT SUMMARY  抓到 11/11，未抓 0，失效 0
+CAUGHT 11 / MISSED 0 / INVALID 0 / TOTAL 11
+INJECT 抓到 11 / 漏检 0 / 失效 0 / 共 11
+交付树只读校验：通过（前后 sha256 相同 3a4827b2b9a6837e）

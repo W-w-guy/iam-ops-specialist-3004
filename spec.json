@@ -1,0 +1,18 @@
+{
+ "problem_id": 3004,
+ "title": "S2-IAM-023 ops_specialist 权限回归",
+ "sums_skip_names": [
+  "ACCEPTANCE.md",
+  "docs/verify_win.log",
+  "docs/verify_ubuntu.log",
+  "docs/verify_mutate.log",
+  "docs/verify_inject.log",
+  "report/junit_ops_specialist.xml"
+ ],
+ "ac_map": {
+  "ac1": "AC1",
+  "ac2": "AC2",
+  "ac3": "AC3",
+  "ac4": "AC4"
+ }
+}

@@ -1,0 +1,34 @@
+# SHA256SUMS —— 本清单不列自身。
+#
+# 下列文件按字节校验，用法：sha256sum -c SHA256SUMS
+#
+# 有意排除（会被打进 zip，但字节不保证跨平台/跨运行稳定）：
+#   - ACCEPTANCE.md                由 verify 输出派生，其中的计数读数会随文件数变化
+#   - SHA256SUMS                   校验和清单不列自身，否则 sha256sum -c 恒有 1 条 FAILED
+#   - docs/verify_ubuntu.log       运行快照，随重新运行而变
+#   - docs/verify_win.log          运行快照，随重新运行而变
+#
+2d7b8e84de6887f4f7a63f1fa70a5d2c2993fa491e807ce8703a22ae45b3e76d  DATA_PROVENANCE.md
+114d6ffe46fde7ca616a3f7038046f7cdc3f1dc187feab9141f75a7e6fb4ccb0  README.md
+1ce62da718ea106012dbf73fae66e8a6f392e6acba15123f278a4089260eb835  app/__init__.py
+93fe34caa54b9554624c2f721f78d6cda44921ac7db1865665b1ed0064cc65ad  app/core.py
+7946143b030a5109cf0a644e69dd86e21909fe6212bd5228e74cd9fb9a360607  app/main.py
+98bc06a0c34bd72c6e54d5c53ef6d07d79f834eb20fb03756c19dc0474067760  app/paths.py
+f1ff72cabd753cc02d51b626219a3b8ec5db075afb2117903b177a84bef6e87e  app/seed.py
+8631dd257e0856dcfcf42d1b8c2b5c6f27cecaf1b3fc955bf5b06e986290eb99  conftest.py
+5687b66eee2c14b72e29c2d32ec911986396846230f595d83837397aaa2c0c3d  data/role_matrix.yml
+0ebbda3537a3a981d71fcc3bf9c39bfaf8899a747df62021ad9e79727a7744f2  docs/verify_inject.log
+3d74ed47488ee9265511b7739c71b26d24dbd7b25fd335adbd03b097568c3d46  docs/verify_mutate.log
+efcce6f55356a0fdaf6f9631b9d9a9a92fd1caba8ddce5809b8a77bb998cc3ba  pytest.ini
+462b4eef2b2f20b80539afe5e75accc9e4717443afc7a616ab6adcc98c244b9b  report/junit_ops_specialist.xml
+1d972c48e5b1feff27e4c3a6320a43eb6b60ca785689e1bc91e271659a1c0be3  spec.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  tests/__init__.py
+c85506bd8a937712a5d97192aeae38a8aa96856f9eef4a3372994fb8d57557da  tests/test_role_ops_specialist.py
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  tools/__init__.py
+da34dcb2dff584ba020eac0077c50fce4a17ba9cca4c8f3e5e802a082145c15c  tools/build_docs.py
+8ae67108d9d0f9e3265d682f1c406b4669e0453ea28e7d4ba1e2572249cea770  tools/gen_junit.py
+808f3c97a65327cd15f95dad932d71be283e80bab939dcfa208e06443f434e95  tools/gen_logs.py
+7963d601bc1d5718298530cad60c3cc109ced91242e4df76473ca1e8de227e24  tools/inject.py
+f0ac22161f8aaeab6ab684f80468545083da037e19fb8d4158166f6cf40e7f68  tools/make_zip.py
+85d50f0d37f3d82144c9cde98d9d0e17ffb2fdbbd594e3c402dd15826c793dd7  tools/mutate.py
+3919e858b795ca78cb6d00aaea75a2bc8ebd3b95b242507785ae80c5a7e83892  tools/verify.py

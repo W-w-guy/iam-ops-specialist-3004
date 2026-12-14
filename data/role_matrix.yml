@@ -1,0 +1,31 @@
+# 角色权限矩阵（唯一真源）
+# scope: org=整个集团 / site=本会所 / self=仅本人创建
+roles:
+  ops_specialist:
+    label: 运营专员
+    scope_level: site
+    allow:
+      event.read: site
+      event.manage: site
+      space.booking.read: site
+      space.booking.write: site
+      space.resource.manage: site
+      content.publish: site
+      front.visitor.read: site
+      crm.member.read: site
+      kb.article.read: org
+      kb.article.write: self
+      ai.assistant.use: self
+    deny:
+      - crm.member.write
+      - crm.contact.read_sensitive
+      - crm.export
+      - kb.article.publish
+      - kb.sop.manage
+      - opp.assign
+      - lead.prospect.read
+      - lead.assign
+      - dash.exec.read
+      - iam.user.manage
+      - iam.role.assign
+      - sys.config.manage

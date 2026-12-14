@@ -1,0 +1,105 @@
+# Windows 侧完整运行记录
+#
+# 环境：Windows-10-10.0.22631-SP0 / Python 3.11.7
+# 生成时间：2026-12-14 14:44:05
+#
+# 跑法：在仓库根目录按下面顺序执行即可复现。
+# 说明：本文件与 verify_ubuntu.log 是最后加入 docs/ 的，所以日志里
+#       「受检文件 N」比最终包内实际可扫描文件数少 2，属预期。
+# 本文件不记录交付 zip 自身的字节数与 sha256（写在交付说明里，包内自指会自相矛盾）。
+#
+$ python tools/gen_junit.py
+junit = report\junit_ops_specialist.xml
+cases = 50  failures+errors = 0  bytes = 6157
+pytest rc = 0
+
+--- junit: rc=0 用时=3.2s
+
+$ python tools/verify.py
+[PASS] [AC1] 11 个允许项逐个返回 200（参数化覆盖全部） | 允许项=11 通过=11 逐个取值=event.read=200 event.manage=200 space.booking.read=200 space.booking.write=200 space.resource.manage=200 content.publish=200 front.visitor.read=200 crm.member.read=200 kb.article.read=200 kb.article.write=200 ai.assistant.use=200
+[PASS] [AC1] 12 个禁止项逐个返回 403（参数化覆盖全部） | 禁止项=12 通过=12 逐个取值=crm.member.write=403 crm.contact.read_sensitive=403 crm.export=403 kb.article.publish=403 kb.sop.manage=403 opp.assign=403 lead.prospect.read=403 lead.assign=403 dash.exec.read=403 iam.user.manage=403 iam.role.assign=403 sys.config.manage=403
+[PASS] [AC1] 允许与禁止清单两两不重叠（23 个点名项互异） | 重叠项=无 并集=23 项
+[PASS] [AC2] kb.article.publish 返回 403 而 kb.article.write 返回 200 | publish=403 write=200（同一族两点，成对断言）
+[PASS] [AC2] 403 的 detail 点名了被拒的权限点 | detail含权限点=True
+[PASS] [AC2] kb 族 5 个点逐个判定、结果两两不全同（区分「按点判」与「按族一刀切」） | 逐个取值=kb.article.read=200 kb.article.write=200 kb.article.publish=403 kb.sop.manage=403 kb.sop.read=403 期望=kb.article.read=200 kb.article.write=200 kb.article.publish=403 kb.sop.manage=403 kb.sop.read=403
+[PASS] [AC3] kb.article.write 的 records 探针只返回本人 3 条 | 状态=200 条数=3 逐条id=['kb-01', 'kb-02', 'kb-03'] 归属=['emp-fict-ops-001']
+[PASS] [AC3] 返回记录的 created_by 逐条等于被测员工 | expected=emp-fict-ops-001 actual=['emp-fict-ops-001']
+[PASS] [AC3] 反向对照：同会所同事的草稿不出现在 self 范围（否则「只返本人」是空话） | kb-04在结果里=False 结果=['kb-01', 'kb-02', 'kb-03']
+[PASS] [AC3] PATCH 同事草稿返回 404 | 同事草稿 kb-04 状态=404
+[PASS] [AC3] 反向对照：PATCH 本人草稿返回 200（否则「一律 404」也能通过） | 本人草稿 kb-01 状态=200
+[PASS] [AC3] PATCH 会所 B 的草稿同样返回 404 | 会所B草稿 kb-07 状态=404
+[PASS] [AC3] 对照：kb.article.read 是 org 级，跨会所可见 9 条（不是 site 级的 6 条） | 条数=9 会所集合=['site-fict-a', 'site-fict-b']
+[PASS] [AC3] 数据范围：event.manage 只返回会所 A 的 6 条（不是全部 9 条） | 条数=6 会所集合=['site-fict-a']
+[PASS] [AC4] 切到会所 B 后 11 个允许项全部 403（含 org / self 级） | 允许项=11 全部403=11 逐个取值=event.read=403 event.manage=403 space.booking.read=403 space.booking.write=403 space.resource.manage=403 content.publish=403 front.visitor.read=403 crm.member.read=403 kb.article.read=403 kb.article.write=403 ai.assistant.use=403
+[PASS] [AC4] 会所 B 的 records 探针同样 403 | 状态=403
+[PASS] [AC4] 反向对照：会所 B 员工本人 200、切到 A 则 403（否则「一律 403」也能通过） | B员工在本所=200 切到A=403
+[PASS] [范围] role_matrix.yml 与 seed 的权限清单逐项相同（防止两处各写一份漂移） | 矩阵允许=11 seed允许=11 矩阵禁止=12 seed禁止=12
+[PASS] [范围] 11 个允许项的数据范围逐个等于工单点名值 | 逐项=event.read=site event.manage=site space.booking.read=site space.booking.write=site space.resource.manage=site content.publish=site front.visitor.read=site crm.member.read=site kb.article.read=org kb.article.write=self ai.assistant.use=self
+[PASS] [范围] pytest 全部通过且计数自洽（参数化逐项展开） | PASSED 行=50 passed 汇总=50 FAILED=0 退出码=0
+[PASS] [范围] JUnit XML 报告存在、可解析且 0 失败 | 用例数=50 失败=0 体积=6157 字节 路径=report\junit_ops_specialist.xml
+[PASS] [范围] 工单点名的交付物逐项存在且达到最小体积 | 逐项=test_role_ops_specialist.py=10050 role_matrix.yml=805 junit_ops_specialist.xml=6157 README.md=4490 ACCEPTANCE.md=9060 DATA_PROVENANCE.md=2310 缺项=0 []
+[PASS] [范围] 文本交付件全部为纯 LF（无 CR 字节） | 含 CR 的文件=0 []
+[PASS] [范围] 交付物中不出现客户名称（逐文件扫描，0 命中） | 扫描文件=43 命中=0 []
+
+SUMMARY 24/24 PASS
+
+--- verify: rc=0 用时=4.8s
+
+$ python -m pytest -v --no-header -p no:cacheprovider -o addopts=
+============================= test session starts =============================
+collecting ... collected 50 items
+
+tests/test_role_ops_specialist.py::test_ac3_patch_others_returns_404[missing] PASSED [  2%]
+tests/test_role_ops_specialist.py::test_ac3_patch_others_returns_404[site-b] PASSED [  4%]
+tests/test_role_ops_specialist.py::test_ac2_publish_reason_mentions_permission PASSED [  6%]
+tests/test_role_ops_specialist.py::test_ac4_all_allow_403_in_site_b[space.resource.manage] PASSED [  8%]
+tests/test_role_ops_specialist.py::test_ac3_write_records_only_own_three PASSED [ 10%]
+tests/test_role_ops_specialist.py::test_ac4_all_allow_403_in_site_b[space.booking.write] PASSED [ 12%]
+tests/test_role_ops_specialist.py::test_ac1_counts_match_work_order PASSED [ 14%]
+tests/test_role_ops_specialist.py::test_matrix_scopes_match_work_order PASSED [ 16%]
+tests/test_role_ops_specialist.py::test_ac3_event_manage_records_site_a_six PASSED [ 18%]
+tests/test_role_ops_specialist.py::test_ac4_all_allow_403_in_site_b[kb.article.write] PASSED [ 20%]
+tests/test_role_ops_specialist.py::test_ac1_allow_returns_200[ai.assistant.use] PASSED [ 22%]
+tests/test_role_ops_specialist.py::test_ac1_deny_returns_403[iam.user.manage] PASSED [ 24%]
+tests/test_role_ops_specialist.py::test_ac1_allow_returns_200[event.read] PASSED [ 26%]
+tests/test_role_ops_specialist.py::test_ac4_all_allow_403_in_site_b[kb.article.read] PASSED [ 28%]
+tests/test_role_ops_specialist.py::test_ac4_site_b_owner_still_works PASSED [ 30%]
+tests/test_role_ops_specialist.py::test_ac1_allow_returns_200[kb.article.read] PASSED [ 32%]
+tests/test_role_ops_specialist.py::test_ac2_publish_403_but_write_200 PASSED [ 34%]
+tests/test_role_ops_specialist.py::test_matrix_seed_agree PASSED         [ 36%]
+tests/test_role_ops_specialist.py::test_ac3_kb_article_read_is_org_scope PASSED [ 38%]
+tests/test_role_ops_specialist.py::test_ac4_all_allow_403_in_site_b[ai.assistant.use] PASSED [ 40%]
+tests/test_role_ops_specialist.py::test_ac1_allow_returns_200[front.visitor.read] PASSED [ 42%]
+tests/test_role_ops_specialist.py::test_ac1_deny_returns_403[crm.contact.read_sensitive] PASSED [ 44%]
+tests/test_role_ops_specialist.py::test_ac1_allow_returns_200[space.booking.read] PASSED [ 46%]
+tests/test_role_ops_specialist.py::test_ac1_deny_returns_403[sys.config.manage] PASSED [ 48%]
+tests/test_role_ops_specialist.py::test_ac1_allow_returns_200[kb.article.write] PASSED [ 50%]
+tests/test_role_ops_specialist.py::test_ac4_all_allow_403_in_site_b[crm.member.read] PASSED [ 52%]
+tests/test_role_ops_specialist.py::test_ac1_deny_returns_403[kb.sop.manage] PASSED [ 54%]
+tests/test_role_ops_specialist.py::test_ac1_allow_returns_200[space.resource.manage] PASSED [ 56%]
+tests/test_role_ops_specialist.py::test_ac3_patch_own_draft_200 PASSED   [ 58%]
+tests/test_role_ops_specialist.py::test_ac1_allow_and_deny_disjoint PASSED [ 60%]
+tests/test_role_ops_specialist.py::test_ac1_deny_returns_403[dash.exec.read] PASSED [ 62%]
+tests/test_role_ops_specialist.py::test_ac1_allow_returns_200[crm.member.read] PASSED [ 64%]
+tests/test_role_ops_specialist.py::test_ac1_deny_returns_403[lead.assign] PASSED [ 66%]
+tests/test_role_ops_specialist.py::test_ac1_deny_returns_403[iam.role.assign] PASSED [ 68%]
+tests/test_role_ops_specialist.py::test_ac1_deny_returns_403[lead.prospect.read] PASSED [ 70%]
+tests/test_role_ops_specialist.py::test_ac1_allow_returns_200[space.booking.write] PASSED [ 72%]
+tests/test_role_ops_specialist.py::test_ac4_records_empty_in_site_b PASSED [ 74%]
+tests/test_role_ops_specialist.py::test_ac3_patch_others_returns_404[colleague] PASSED [ 76%]
+tests/test_role_ops_specialist.py::test_ac4_all_allow_403_in_site_b[event.read] PASSED [ 78%]
+tests/test_role_ops_specialist.py::test_ac1_deny_returns_403[crm.export] PASSED [ 80%]
+tests/test_role_ops_specialist.py::test_ac1_deny_returns_403[opp.assign] PASSED [ 82%]
+tests/test_role_ops_specialist.py::test_ac4_all_allow_403_in_site_b[event.manage] PASSED [ 84%]
+tests/test_role_ops_specialist.py::test_ac1_allow_returns_200[content.publish] PASSED [ 86%]
+tests/test_role_ops_specialist.py::test_ac4_all_allow_403_in_site_b[space.booking.read] PASSED [ 88%]
+tests/test_role_ops_specialist.py::test_ac4_all_allow_403_in_site_b[front.visitor.read] PASSED [ 90%]
+tests/test_role_ops_specialist.py::test_ac1_deny_returns_403[crm.member.write] PASSED [ 92%]
+tests/test_role_ops_specialist.py::test_ac1_allow_returns_200[event.manage] PASSED [ 94%]
+tests/test_role_ops_specialist.py::test_ac2_kb_family_all_five_points PASSED [ 96%]
+tests/test_role_ops_specialist.py::test_ac4_all_allow_403_in_site_b[content.publish] PASSED [ 98%]
+tests/test_role_ops_specialist.py::test_ac1_deny_returns_403[kb.article.publish] PASSED [100%]
+
+============================= 50 passed in 1.58s ==============================
+
+--- pytest: rc=0 用时=3.1s
